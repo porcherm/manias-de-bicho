@@ -770,54 +770,24 @@ select {
   }
 }
 
-:root {
-  --primary: #176c71;
-  --dark: #153e44;
-  --background: #f6fcfb;
-  --ink: #174248;
-  --surface: #dff2ec;
-  --muted: #435e5b;
-  --button-text: #fff;
-}
-.manias {
-  --button-radius: 6px;
-  --image-radius: 30px 4px 30px 4px;
-  --card-radius: 10px;
-  --card-bg: #fff;
-}
-.manias-hero {
-  background: #ddf1eb;
-}
-.manias-hero .photo {
-  box-shadow: 14px 14px 0 #c56837;
-  margin: 0 14px 14px 0;
-}
-.manias h1 {
-  font-size: clamp(3rem, 6.5vw, 6.5rem);
-  font-weight: 850;
-  letter-spacing: -0.07em;
-}
-.manias-strip {
-  border-block: 1px solid #b6dbd1;
-  background: #fff;
-}
-.manias-band {
-  background: #ffe3c8;
-}
-.manias .offer-card {
-  border-top: 4px solid #176c71;
-}
-.info-stack {
+/* Blocos auxiliares de estrutura (cada tema os personaliza abaixo) */
+.info-stack,
+.pickup-flow,
+.clinical-list {
   display: grid;
   gap: 1rem;
 }
-.info-stack > div {
+.info-stack > div,
+.pickup-flow > div,
+.clinical-list > div {
   padding: 1.2rem;
   border: 1px solid color-mix(in srgb, var(--ink) 17%, transparent);
   border-radius: var(--card-radius, 14px);
-  background: var(--background);
+  background: var(--card-bg, var(--background));
 }
-.info-stack p {
+.info-stack p,
+.pickup-flow p,
+.clinical-list p {
   margin-top: 0.5rem;
   color: var(--muted);
 }
@@ -837,30 +807,372 @@ select {
   .editorial {
     grid-template-columns: 1fr;
   }
-  .hero-inner:has(> .photo:first-child) > .hero-copy {
-    grid-row: 1;
+}
+
+footer .btn.btn-secondary {
+  background: transparent;
+  color: inherit;
+  border-color: currentColor;
+  box-shadow: none;
+}
+footer .btn.btn-secondary:hover {
+  background: transparent;
+  color: inherit;
+  transform: none;
+  text-decoration: underline;
+}
+
+/* Menu do celular: abre com mola a partir do botão e os links entram em cascata;
+   o link atual vira uma pílula (mesmo recurso de "rótulo que se expande" do app de orçamentos). */
+@media (max-width: 700px) {
+  nav {
+    --mola: cubic-bezier(0.22, 1, 0.36, 1);
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.35rem;
+    visibility: hidden;
+    pointer-events: none;
+    opacity: 0;
+    transform: translateY(-10px) scale(0.94);
+    transform-origin: top right;
+    transition:
+      opacity 0.18s ease,
+      transform 0.18s ease-in,
+      visibility 0s;
   }
-  .hero-inner:has(> .photo:first-child) > .photo {
-    grid-row: 2;
+  nav.open {
+    visibility: visible;
+    pointer-events: auto;
+    opacity: 1;
+    transform: none;
+    transition:
+      opacity 0.2s ease,
+      transform 0.45s var(--mola),
+      visibility 0s;
+  }
+  nav a {
+    border-bottom: 0;
+    border-radius: 999px;
+    padding: 0.7rem 1rem;
+    opacity: 0;
+    transform: translateX(-12px);
+    transition:
+      opacity 0.15s ease,
+      transform 0.15s ease,
+      background-color 0.25s ease;
+  }
+  nav.open a {
+    opacity: 1;
+    transform: none;
+    transition:
+      opacity 0.3s ease calc(var(--i, 0) * 55ms + 80ms),
+      transform 0.45s var(--mola) calc(var(--i, 0) * 55ms + 80ms),
+      background-color 0.25s ease;
+  }
+  nav a:nth-child(2) { --i: 1; }
+  nav a:nth-child(3) { --i: 2; }
+  nav a:nth-child(4) { --i: 3; }
+  nav a:nth-child(5) { --i: 4; }
+  nav a:nth-child(6) { --i: 5; }
+  nav a[aria-current="page"] {
+    background: color-mix(in srgb, var(--primary) 16%, transparent);
+  }
+  nav a:active {
+    transform: scale(0.97);
+  }
+}
+@media (max-width: 700px) and (prefers-reduced-motion: reduce) {
+  nav,
+  nav.open,
+  nav a,
+  nav.open a {
+    transition: none;
+    transform: none;
   }
 }
 
+/* Mania's de Bicho — pet shop cheio de manias: mostarda, azul-tinta e adesivos.
+   Assinatura: cartões levemente inclinados com sombra sólida e estrelas. */
+:root {
+  --primary: #14213d;
+  --dark: #14213d;
+  --background: #fff9e6;
+  --ink: #14213d;
+  --surface: #fde68a;
+  --muted: #3b4568;
+  --button-text: #fff;
+  --mostarda: #f5b700;
+  --tomate: #ec6a3e;
+  --estrela: polygon(50% 0, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+}
+.manias {
+  --button-radius: 12px;
+  --image-radius: 28px;
+  --card-radius: 18px;
+  --icon-radius: 14px;
+  --footer-bg: #14213d;
+  --card-bg: #fff;
+}
+.manias h1,
+.manias h2,
+.manias h3,
+.manias .brand strong {
+  font-family: var(--serif), "Arial Black", sans-serif;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+}
+.manias h1 {
+  font-size: clamp(2.8rem, 6.4vw, 5.8rem);
+  line-height: 0.96;
+  max-width: 12ch;
+}
+.manias h2 {
+  font-size: clamp(1.9rem, 3.8vw, 3.2rem);
+  line-height: 1;
+}
+.manias h3 {
+  font-size: 1.25rem;
+}
+.manias .eyebrow {
+  display: inline-block;
+  background: var(--ink);
+  color: var(--mostarda);
+  padding: 0.3rem 0.8rem;
+  border-radius: 8px;
+  transform: rotate(-2deg);
+  letter-spacing: 0.08em;
+}
+.manias .btn {
+  font-weight: 700;
+  border: 2px solid var(--ink);
+  box-shadow: 4px 4px 0 var(--mostarda);
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+.manias .btn:hover {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0 var(--mostarda);
+  filter: none;
+}
+.manias .btn-secondary {
+  background: #fff;
+  box-shadow: 4px 4px 0 var(--ink);
+}
+.manias .btn-secondary:hover {
+  box-shadow: 2px 2px 0 var(--ink);
+}
+.manias .demo-notice {
+  background: #0c1529;
+}
+.manias header {
+  background: var(--background);
+  border-bottom: 3px solid var(--ink);
+}
+.manias .brand-mark {
+  min-width: 2.6rem;
+  font-size: 0.85rem;
+  letter-spacing: -0.06em;
+  background: var(--mostarda);
+  color: var(--ink);
+  border: 2px solid var(--ink);
+  border-radius: 12px;
+  transform: rotate(-4deg);
+  font-family: var(--serif);
+}
+.manias nav a {
+  font-weight: 600;
+}
+.manias nav a[aria-current="page"],
+.manias nav a:hover {
+  border-color: var(--mostarda);
+}
+
+/* Hero em mostarda com foto inclinada */
+.manias-hero {
+  background: var(--mostarda);
+  --primary: #14213d;
+  --muted: #14213d;
+  border-bottom: 3px solid var(--ink);
+}
+.manias-hero .eyebrow {
+  background: var(--ink);
+  color: var(--mostarda);
+}
+.manias-hero .btn {
+  box-shadow: 4px 4px 0 #fff;
+}
+.manias-hero .btn-secondary {
+  box-shadow: 4px 4px 0 var(--ink);
+}
+.manias-hero .photo {
+  border: 3px solid var(--ink);
+  box-shadow: 10px 10px 0 var(--ink);
+  transform: rotate(2.5deg);
+  margin: 0 10px 10px 0;
+}
+.manias-hero .hero-inner {
+  position: relative;
+}
+.manias-hero .hero-inner::after {
+  content: "";
+  position: absolute;
+  right: 2%;
+  top: 6%;
+  width: clamp(54px, 7vw, 92px);
+  aspect-ratio: 1;
+  background: var(--tomate);
+  clip-path: var(--estrela);
+  pointer-events: none;
+}
+
+/* Faixa de manias */
+.manias-strip {
+  background: #14213d;
+  --ink: #fff9e6;
+  --muted: #d9ddf0;
+  --primary: var(--mostarda);
+  color: #fff9e6;
+  padding-block: 2rem;
+}
+.manias-strip .feature-grid > div {
+  border-left: 0;
+  padding-left: 0;
+}
+.manias-strip h3::before {
+  content: "";
+  display: inline-block;
+  width: 0.9em;
+  height: 0.9em;
+  margin-right: 0.5em;
+  background: var(--mostarda);
+  clip-path: var(--estrela);
+}
+
+/* Cartões-adesivo inclinados */
+.manias .offer-card {
+  border: 3px solid var(--ink);
+  box-shadow: 6px 6px 0 var(--mostarda);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.manias .offer-card:nth-child(3n + 1) {
+  transform: rotate(-1.2deg);
+}
+.manias .offer-card:nth-child(3n + 2) {
+  transform: rotate(1deg);
+  background: #fff3c4;
+}
+.manias .offer-card:hover {
+  transform: rotate(0) translateY(-3px);
+  box-shadow: 8px 8px 0 var(--ink);
+}
+.manias .offer-icon {
+  background: var(--mostarda);
+  color: var(--ink);
+  border: 2px solid var(--ink);
+}
+.manias .offer-card .tag {
+  background: var(--ink);
+  color: var(--mostarda);
+  padding: 0.1rem 0.6rem;
+  border-radius: 6px;
+}
+
+.manias-band {
+  background: var(--tomate);
+  --ink: #14213d;
+  --muted: #14213d;
+  border-block: 3px solid var(--ink);
+}
+.manias-band .btn {
+  background: var(--ink);
+  color: #fff;
+  border-color: var(--ink);
+  box-shadow: 4px 4px 0 #fff;
+}
+
+/* Passos */
+.manias .process {
+  background: var(--surface);
+  border-block: 3px solid var(--ink);
+}
+.manias .steps {
+  counter-reset: passo;
+}
+.manias .steps li {
+  counter-increment: passo;
+  border: 3px solid var(--ink);
+  border-radius: 18px;
+  background: #fff;
+  padding: 1.3rem 1.3rem 1.5rem;
+  box-shadow: 5px 5px 0 var(--ink);
+}
+.manias .steps .step-icon {
+  display: none;
+}
+.manias .steps li::before {
+  content: counter(passo);
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  margin-bottom: 0.8rem;
+  background: var(--mostarda);
+  clip-path: var(--estrela);
+  font-family: var(--serif);
+  font-weight: 800;
+  font-size: 1.15rem;
+  padding-top: 0.25rem;
+}
+
+.manias .contact-panel {
+  background: var(--background);
+}
+.manias summary {
+  font-family: var(--serif);
+  font-weight: 700;
+}
+.manias details {
+  border-bottom: 3px solid var(--ink);
+}
+.manias footer {
+  border-top: 6px solid var(--mostarda);
+}
+.manias .float {
+  background: var(--mostarda);
+  color: var(--ink);
+  border: 3px solid var(--ink);
+  box-shadow: 3px 3px 0 var(--ink);
+}
+
 @media (max-width: 700px) {
-  .manias .hero-inner {
-    grid-template-columns: 1fr;
-    gap: 2rem;
-    min-height: 0;
+  .manias h1 {
+    font-size: clamp(2.7rem, 12.5vw, 3.8rem);
+  }
+  .manias-hero .photo {
+    box-shadow: 6px 6px 0 var(--ink);
+  }
+  .manias .offer-card:nth-child(n) {
+    transform: none;
   }
 }
-.sr-only,
-.features h2.sr-only {
+
+.sr-only {
   position: absolute;
   width: 1px;
   height: 1px;
-  margin: -1px;
   padding: 0;
+  margin: -1px;
   overflow: hidden;
-  clip: rect(0 0 0 0);
+  clip: rect(0, 0, 0, 0);
   white-space: nowrap;
   border: 0;
+}
+
+/* Segurança em telas de 320px: títulos largos quebram em vez de estourar a coluna */
+.champions h1, .champions h2, .manias h1, .manias h2, .manias h3 { overflow-wrap: anywhere; }
+.hero-inner > *, .split-story > *, .special-band .wrap > * { min-width: 0; }
+@media (max-width: 400px) {
+  .champions h1 { font-size: clamp(2rem, 9.6vw, 2.6rem); }
+  .manias h1 { font-size: clamp(2.1rem, 10vw, 2.8rem); }
+  .manias h2 { font-size: clamp(1.5rem, 7vw, 2rem); }
 }
